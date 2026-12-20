@@ -1,4 +1,0 @@
-PASS Chromium 158.0.8127.0 run.sh · mock window · separate consent · pause · click · Unicode fill · decline · Escape · task view
-PASS Chromium 158.0.8127.0 chat, memory, persona, reminders, role switch, budgets, backups, 360px viewport, exact proposal, decline, task details
-Browser PASS: 158.0.8127.0
-PASS POSIX service controller | Unicode path, first launch, login prompts, role boundary, mock chat, backup, restore, Enter shutdown, restart persistence

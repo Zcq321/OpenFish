@@ -1,2 +1,0 @@
-Browser PASS: 158.0.8127.0
-PASS POSIX service controller | Unicode path, first launch, login prompts, role boundary, mock chat, backup, restore, Enter shutdown, restart persistence

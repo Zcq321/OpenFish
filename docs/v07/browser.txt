@@ -1,6 +1,0 @@
-PASS Chromium 158.0.8127.0 run.sh · one grant · Unicode fill · 3-step scroll in both directions · stop mid-fill · task view
-PASS Web form with simulated Windows capability · remote consent reset · local HTML fixture Unicode and scroll (Playwright only)
-PASS Chromium 158.0.8127.0 model directory, manual fallback, edit with retained masked key, order/remove/reload, real loopback chat, 390px
-PASS Chromium 158.0.8127.0 chat, memory, persona, reminders, role switch, budgets, backups, 360px viewport, exact proposal, decline, task details
-Browser PASS: 158.0.8127.0
-PASS POSIX service controller | Unicode path, first launch, login prompts, role boundary, mock chat, backup, restore, Enter shutdown, restart persistence

@@ -75,7 +75,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m openfish.windows
 ```
 
-需要重新构建 Windows 客户端外壳时，在安装了 .NET Framework 4.x 编译工具的环境运行 `windows\build-client.cmd`。Windows 桌面协作只在本机客户端中启用；具体交互和边界见 [Windows 桌面协作文档](docs/v07/session.md)。
+需要重新构建 Windows 客户端外壳时，在安装了 .NET Framework 4.x 编译工具的环境运行 `windows\build-client.cmd`。Windows 桌面协作只在本机客户端中启用；具体交互和边界见 [Windows 桌面协作文档](docs/windows-desktop.md)。
 
 ## 模型、媒体与 QQ
 
@@ -125,11 +125,11 @@ Linux 版本提供 OpenClaw 数据迁移预览、备份、导入和回滚。迁�
 - [Linux 云端源码交接与后续检查项](docs/agent-handoff.md)
 - [Linux 云端部署、权限、QQ、命令和迁移](docs/linux-agent.md)
 - [历史 Linux 验收报告与实测资源](docs/linux-agent-acceptance.md)
-- [模型配置、密钥和计价说明](docs/v07/models.md)
-- [Windows 桌面协作边界](docs/v07/session.md)
+- [模型配置、密钥和计价说明](docs/models.md)
+- [Windows 桌面协作边界](docs/windows-desktop.md)
 - [依赖来源与许可信息](docs/dependencies.md)
 
-本轮 Linux 和 Windows 回归、模型联调范围及已知问题见 [0.8 连续记忆验收](docs/continuity-tests.md)。较早版本的数字仅供历史参考。
+本轮 Linux 和 Windows 回归、模型联调范围及已知问题见 [0.8 连续记忆验收](docs/continuity-tests.md)。
 
 ## 许可证
 
