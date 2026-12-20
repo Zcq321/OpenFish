@@ -50,7 +50,7 @@ OpenFish 面向 **1 核 1 GB（1C1G）和 2 核 2 GB（2C2G）** 云服务器设
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git python3 python3-venv bubblewrap patch
+sudo apt-get install -y git python3 python3-venv python3-dev build-essential bubblewrap patch
 git clone https://github.com/Zcq321/OpenFish.git
 cd OpenFish
 python3 --version
@@ -61,11 +61,13 @@ OPENFISH_MODE=linux-agent OPENFISH_SHELL_SANDBOX=required ./run.sh
 
 首次运行可以先用本机模拟模型验证聊天流程。要获得真实回答，请用管理员身份配置兼容的模型服务，再到「配置」把它设为聊天主模型并保存。QQ、语音和图片能力按需开启。
 
+如需从电脑访问云端 Web 界面，在电脑终端执行 `ssh -N -L 8787:127.0.0.1:8787 用户名@服务器地址`，保持终端打开，再用浏览器访问 <http://127.0.0.1:8787>。
+
 云服务器默认只监听回环地址。远程管理请使用 SSH 隧道或带身份认证的 HTTPS 反向代理，不要直接将无 TLS 的管理端口暴露到公网。生产部署、systemd 隔离和 Docker Compose 说明见 [Linux 云端部署指南](docs/linux-agent.md)。
 
 ## Windows 源码运行
 
-Windows 源码客户端使用 Python 3.13 x64：
+Windows 源码客户端使用 Python 3.13 x64。如果安装语音依赖 pilk 时提示缺少编译器，请先安装 Visual Studio Build Tools 的 C++ 桌面开发组件。
 
 ```powershell
 py -3.13 -m venv .venv

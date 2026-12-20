@@ -3,7 +3,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap patc
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.lock .
-RUN pip install --no-cache-dir -r requirements.lock \
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+    && pip install --no-cache-dir -r requirements.lock \
+    && apt-get purge -y --auto-remove build-essential \
+    && rm -rf /var/lib/apt/lists/* \
     && useradd -u 10001 -m fish \
     && mkdir -p /app/state /workspace \
     && chown fish:fish /app/state /workspace

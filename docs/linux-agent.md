@@ -32,7 +32,7 @@ Ubuntu/Debian 安装 Python 3.12、venv、Bubblewrap 和 patch。把源码解压
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3.12 python3.12-venv bubblewrap patch
+sudo apt-get install -y python3.12 python3.12-venv python3.12-dev build-essential bubblewrap patch
 sudo bash deploy/install-linux-systemd.sh
 ```
 
