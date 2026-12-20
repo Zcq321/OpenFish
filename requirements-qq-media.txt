@@ -1,0 +1,4 @@
+# Optional Linux QQ media and DeepSeek V4.1 tokenizer.
+edge-tts==7.4.2
+pilk==0.2.4
+tokenizers==0.23.3

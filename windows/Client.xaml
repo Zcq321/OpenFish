@@ -1,0 +1,101 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OpenFish" Width="1024" Height="740" MinWidth="748" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F3F6FA" Foreground="#152C46" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#0968CD"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="8" Padding="14,9"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Opacity" Value=".84"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="border" Property="Opacity" Value=".42"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox"><Setter Property="Padding" Value="8,6"/><Setter Property="Margin" Value="0,6,0,14"/><Setter Property="BorderBrush" Value="#CBD8E4"/><Setter Property="Background" Value="White"/></Style>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+ </Window.Resources>
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="212"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#F1F5FA" BorderBrush="#DEE6EF" BorderThickness="0,0,1,0" Padding="14,22,14,16">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <StackPanel Orientation="Horizontal" Margin="4,0,0,20">
+      <Viewbox Width="34" Height="34"><Canvas Width="42" Height="40"><Ellipse Fill="#066BD8" Width="40" Height="40"/><Path Fill="White" Data="M 6,20 Q 15,8 27,18 L 34,12 L 33,28 L 27,22 Q 15,32 6,20 Z"/><Ellipse Width="3.5" Height="3.5" Fill="#106AD6" Canvas.Left="12" Canvas.Top="18"/></Canvas></Viewbox>
+      <TextBlock Text="OpenFish" Margin="8,0" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="22" FontWeight="Bold"/>
+     </StackPanel>
+     <Button Name="New" Content="＋   新对话" Background="#DBEAFE" Foreground="#075CB8"/>
+     <TextBlock Text="最近对话" FontSize="12" Foreground="#69809B" Margin="10,24,0,10"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <Button Name="AddApp" Content="＋ 添加应用" Background="#E6ECF5" Foreground="#38546D" Margin="0,0,0,6" ToolTip="选取本机 EXE，之后可在对话中按名称启动"/>
+     <Button Name="Web" Content="管理工作台   ↗" Background="#E6ECF5" Foreground="#38546D" IsEnabled="False"/>
+     <TextBlock Name="Connection" Text="正在连接…" Foreground="#52738F" FontSize="12" Margin="12,13,0,0"/>
+    </StackPanel>
+    <ListBox Name="Threads" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+      <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding title}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Width="145" Margin="6,8"/></DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1" Background="White">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Border BorderBrush="#E5EBF0" BorderThickness="0,0,0,1" Padding="24,17">
+    <DockPanel>
+     <Button DockPanel.Dock="Right" Name="ReloadModels" Content="↻" Margin="6,0,0,0" Background="#F0F5FA" Foreground="#305677" ToolTip="重新读取已配置的模型"/>
+     <ComboBox DockPanel.Dock="Right" Name="ChatModel" Margin="0" DisplayMemberPath="Label" FontSize="12" MaxWidth="355" VerticalContentAlignment="Center" ToolTip="为本次对话选择模型。执行中不会自动切换。"/>
+     <TextBlock Name="Topic" Text="新对话" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,0,16,0"/>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Row="1">
+    <StackPanel Name="Welcome" HorizontalAlignment="Center" VerticalAlignment="Center">
+     <Viewbox Width="65" Height="54"><Canvas Width="66" Height="54"><Path Fill="#0A72DD" Data="M 3,28 Q 17,4 43,21 L 62,9 L 59,41 L 44,32 Q 23,53 3,28 Z"/><Ellipse Width="5" Height="5" Fill="White" Canvas.Left="15" Canvas.Top="24"/><Ellipse Fill="#94D2FF" Width="8" Height="8" Canvas.Left="7" Canvas.Top="7"/><Ellipse Fill="#CEE9FF" Width="5" Height="5" Canvas.Left="19" Canvas.Top="1"/></Canvas></Viewbox>
+     <TextBlock Text="今天想做点什么？" FontSize="25" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,10"/>
+     <TextBlock Text="可以问「桌面上有哪些文件」，也可以说「打开计算器」。" Foreground="#6D829B" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <ScrollViewer Name="History" VerticalScrollBarVisibility="Auto" Padding="28,12"><StackPanel Name="Messages"/></ScrollViewer>
+   </Grid>
+   <StackPanel Grid.Row="2" Margin="22,0,22,14">
+        <Border Name="Admin" Visibility="Collapsed" Background="#FFF0D6" Padding="10,6" CornerRadius="7" Margin="0,0,0,8"><TextBlock Foreground="#805419" FontSize="12" Text="当前为管理员权限，普通桌面指令会自动执行，请留意目标。"/></Border>
+    <Border Name="RunBar" Visibility="Collapsed" CornerRadius="10" Background="#EDF5FF" Padding="14,10" Margin="0,0,0,9">
+     <StackPanel>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" Name="CancelRun" Content="停止任务" Background="#FFE4E4" Foreground="#942B3E" Margin="7,0,0,0"/>
+       <Button DockPanel.Dock="Right" Name="Accept" Content="确认" Visibility="Collapsed"/>
+       <TextBlock Name="Progress" FontWeight="SemiBold" Foreground="#134D8D" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      </DockPanel>
+      <Image Name="ScreenPreview" Visibility="Collapsed" Stretch="Uniform" MaxHeight="158" Margin="0,7,0,0"/>
+      <ScrollViewer MaxHeight="125" VerticalScrollBarVisibility="Auto"><TextBlock Name="Details" FontSize="13" Margin="0,6,0,0"/></ScrollViewer>
+     </StackPanel>
+    </Border>
+    <TextBlock Name="ChatStatus" Foreground="#4C6985" FontSize="12" Margin="6,0,6,7"/>
+    <Border CornerRadius="16" BorderBrush="#C7D6E7" BorderThickness="1" Padding="12,10">
+     <StackPanel>
+      <ScrollViewer Name="ToolPane" Visibility="Collapsed" MaxHeight="325" VerticalScrollBarVisibility="Auto">
+       <StackPanel>
+        <StackPanel Name="Form">
+         <UniformGrid Columns="2">
+          <StackPanel Margin="0,0,5,0"><TextBlock Text="操作对象" FontWeight="SemiBold"/><ComboBox Name="Target" SelectedIndex="0"><ComboBoxItem Content="临时便签"/><ComboBoxItem Content="其他应用"/><ComboBoxItem Content="经典记事本"/></ComboBox></StackPanel>
+          <StackPanel Margin="5,0,0,0"><TextBlock Text="动作" FontWeight="SemiBold"/><ComboBox Name="Action" SelectedIndex="0"><ComboBoxItem Content="点击并填写空白框"/><ComboBoxItem Content="查看选区"/><ComboBoxItem Content="点击空白框"/><ComboBoxItem Content="上滚一格"/><ComboBoxItem Content="下滚一格"/></ComboBox></StackPanel>
+         </UniformGrid>
+         <ComboBox Name="Model" DisplayMemberPath="Key"/>
+         <TextBlock Name="Destination" FontSize="12" Foreground="#546980"/>
+        </StackPanel>
+        <TextBlock Name="Status" Margin="0,5,0,9" Foreground="#14579C" FontSize="13"/>
+       </StackPanel>
+      </ScrollViewer>
+      <StackPanel Name="Entry"><TextBox Name="Draft" MaxLength="60" Padding="4,6" TextWrapping="Wrap" BorderThickness="0" Background="#F0F7FF" Text="周末散步，带上蓝色水杯 🌙"/></StackPanel>
+      <StackPanel Name="ChatEntry">
+       <StackPanel Name="Preview" Orientation="Horizontal" Visibility="Collapsed"><Image Name="Photo" Width="70" Height="60" Stretch="Uniform"/><Button Name="Remove" Content="移除图片" Background="#EFF4F9" Foreground="#38546D"/></StackPanel>
+       <Grid Margin="5,5,5,10"><TextBlock Name="Placeholder" Text="发消息，或直接说“帮我把周末计划写进临时便签”…" Foreground="#8596AA" IsHitTestVisible="False" Margin="2,2"/>
+        <TextBox Name="Input" FontSize="15" Background="Transparent" BorderThickness="0" AcceptsReturn="True" MaxLength="4096" TextWrapping="Wrap" MinHeight="54" MaxHeight="125" VerticalScrollBarVisibility="Auto"/>
+       </Grid>
+      </StackPanel>
+      <DockPanel LastChildFill="False" Margin="0,7,0,0">
+       <Button Name="Upload" Content="＋  图片" Padding="8,6" Background="#F1F5FA" Foreground="#36516A" Margin="0,0,8,0"/>
+       <Button Name="Tool" Content="桌面协作" Background="#EFF4FB" Foreground="#215883"/>
+       <Button Name="Send" Content="发送  ↑" DockPanel.Dock="Right" IsEnabled="False"/>
+       <Button Name="Start" Content="开始协作" DockPanel.Dock="Right" Visibility="Collapsed" IsEnabled="False"/>
+       <Button Name="Stop" Content="停止协作" DockPanel.Dock="Right" Background="#BE3950" Visibility="Collapsed"/>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+    <TextBlock Text="目录名称与选区会交给当前模型  ·  全屏先预览  ·  Ctrl + Alt + F11 停止选区协作" FontSize="11" Foreground="#75879D" HorizontalAlignment="Center" Margin="0,9,0,0"/>
+   </StackPanel>
+  </Grid>
+ </Grid>
+</Window>

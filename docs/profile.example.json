@@ -1,0 +1,10 @@
+{
+  "ollama": {
+    "url": "http://127.0.0.1:11434/v1",
+    "model": "your-installed-model",
+    "tasks": ["chat", "reason", "organize"],
+    "input_limit": 16384, "output_limit": 512,
+    "input_rate": 0, "output_rate": 0, "fixed_cap": 0,
+    "functions": false, "streaming": true
+  }
+}

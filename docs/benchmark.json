@@ -1,0 +1,98 @@
+{
+  "measured_utc": "2026-12-11T13:17:19.145573+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "provider": "local deterministic mock, 12 ms simulated latency",
+  "measurement": "Separate client process, sample server smaps_rollup every ~10ms, 0.8 s idle after readiness. Each scenario starts with fresh state.",
+  "cgroup_note": "null means counters unavailable. CPU affinity and virtual address limit constrain the server process only.",
+  "scenarios": [
+    {
+      "name": "normal",
+      "requests": 120,
+      "client_concurrency": 4,
+      "admission_limit": 8,
+      "cpu_affinity_count": 9,
+      "rlimit_as_bytes": null,
+      "idle": {
+        "rss_kib": 52516,
+        "pss_kib": 49032
+      },
+      "sampled_peak": {
+        "rss_kib": 54008,
+        "pss_kib": 50410
+      },
+      "samples": 61,
+      "cgroup": {
+        "memory.current": null,
+        "memory.max": null,
+        "cpu.max": null
+      },
+      "codes": {
+        "200": 120
+      },
+      "seconds": 0.668,
+      "success_rps": 179.73,
+      "successful_p50_ms": 21.15,
+      "successful_p95_ms": 27.15
+    },
+    {
+      "name": "limited",
+      "requests": 120,
+      "client_concurrency": 4,
+      "admission_limit": 8,
+      "cpu_affinity_count": 1,
+      "rlimit_as_bytes": 1073741824,
+      "idle": {
+        "rss_kib": 52552,
+        "pss_kib": 48970
+      },
+      "sampled_peak": {
+        "rss_kib": 54012,
+        "pss_kib": 50404
+      },
+      "samples": 61,
+      "cgroup": {
+        "memory.current": null,
+        "memory.max": null,
+        "cpu.max": null
+      },
+      "codes": {
+        "200": 120
+      },
+      "seconds": 0.658,
+      "success_rps": 182.26,
+      "successful_p50_ms": 21.24,
+      "successful_p95_ms": 24.47
+    },
+    {
+      "name": "overload",
+      "requests": 120,
+      "client_concurrency": 16,
+      "admission_limit": 2,
+      "cpu_affinity_count": 1,
+      "rlimit_as_bytes": 1073741824,
+      "idle": {
+        "rss_kib": 52532,
+        "pss_kib": 48950
+      },
+      "sampled_peak": {
+        "rss_kib": 53524,
+        "pss_kib": 49914
+      },
+      "samples": 19,
+      "cgroup": {
+        "memory.current": null,
+        "memory.max": null,
+        "cpu.max": null
+      },
+      "codes": {
+        "429": 99,
+        "200": 21
+      },
+      "seconds": 0.22,
+      "success_rps": 95.45,
+      "successful_p50_ms": 33.37,
+      "successful_p95_ms": 93.97
+    }
+  ]
+}

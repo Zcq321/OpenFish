@@ -1,0 +1,19 @@
+{
+  "platform": "Linux, 1 CPU affinity + 1 GiB RLIMIT_AS, simulated 480x96 window",
+  "completed_sessions": 120,
+  "http_success": 1080,
+  "elapsed_seconds": 4.19,
+  "sampling": "smaps_rollup every ten HTTP responses (server process only)",
+  "first": {
+    "rss_kib": 55232,
+    "pss_kib": 51786
+  },
+  "last": {
+    "rss_kib": 57824,
+    "pss_kib": 54306
+  },
+  "sampled_peak": {
+    "rss_kib": 57824,
+    "pss_kib": 54306
+  }
+}

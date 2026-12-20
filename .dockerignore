@@ -1,0 +1,7 @@
+*
+!openfish/
+!openfish/**
+!requirements.txt
+openfish/__pycache__/
+
+!requirements.lock

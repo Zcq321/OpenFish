@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenFish · 工作台</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230f796d'/%3E%3Cpath d='M5 16Q12 4 22 14L27 11V21L22 18Q12 28 5 16Z' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='11' cy='15' r='1.4' fill='white'/%3E%3C/svg%3E"/>
+    <link rel="stylesheet" href="/ui/style.css" />
+    <link rel="stylesheet" href="/ui/agent.css" />
+    <script defer src="/ui/app.js"></script>
+    <script defer src="/ui/models.js"></script>
+    <script defer src="/ui/agent.js"></script>
+  </head>
+  <body>
+    <header>
+      <button type="button" id="menuOpen" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false" hidden></button>
+      <b class="fish-brand"><i class="fish-mark"></i>OpenFish</b><span id="session">本地工作台</span
+      ><button id="stopDesktop" hidden>停止</button>
+      <button id="logout" hidden>退出</button>
+    </header>
+    <main>
+      <section id="login">
+        <div class="brand">OPENFISH</div>
+        <h1>欢迎回来。</h1>
+        <p>使用本机 state 目录中的 chat.key 或 admin.key 登录。</p>
+        <form id="sign">
+          <label
+            >访问密钥<input
+              id="key"
+              type="password"
+              autocomplete="off"
+              required /></label
+          ><button>进入工作台</button>
+        </form>
+      </section>
+      <div id="work" hidden>
+        <div class="scrim" id="scrim" hidden></div>
+        <aside id="sidebar" aria-label="工作区导航">
+          <div class="side-top"><b class="fish-brand"><i class="fish-mark"></i>OpenFish</b>
+            <button type="button" id="menuClose" aria-label="收起导航"></button></div>
+          <nav id="nav"></nav>
+          <div id="sideFoot"></div>
+        </aside>
+        <section id="conversation" hidden>
+          <div class="chat-layout">
+            <aside id="threadSidebar" aria-label="对话列表">
+              <button id="newConversation" class="new-chat">＋ 新对话</button>
+              <div class="history-label">最近对话</div>
+              <div id="threadList"></div>
+            </aside>
+            <div class="chat-workspace">
+              <div class="chat-heading">
+                <button id="toggleHistory" class="quiet history-toggle" aria-expanded="false" aria-label="显示对话列表">☰</button>
+                <div class="agent-heading"><h1 id="agentName">大肥鱼</h1><small id="chatModel">OpenFish · 私人工作区</small></div>
+              </div>
+              <div class="thread-wrap">
+              <div id="thread" class="chat-thread" role="log" aria-live="polite" aria-relevant="additions text">
+                <div id="chatWelcome" class="chat-welcome">
+                  <div class="welcome-fish fish-mark"></div>
+                  <h2>有什么想一起做的？</h2>
+                  <p>可以直接聊天、交代任务，或用下方按钮添加图片、语音和文件。</p>
+                  <div class="suggestions">
+                    <button type="button" class="quiet suggestion">帮我整理今天的待办</button>
+                    <button type="button" class="quiet suggestion">陪我聊聊最近的事</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="jump" id="jump" aria-label="回到最新消息" hidden></button>
+              </div>
+              <div id="proposal"></div>
+              <form id="send" class="chat-composer">
+                <div id="attachmentPreview" class="attachment-preview" hidden></div>
+                <label class="sr-only" for="message">发送给大肥鱼</label>
+                <textarea id="message" maxlength="32768" rows="1" placeholder="给大肥鱼发送消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+                <div class="composer-footer">
+                  <div class="composer-tools">
+                    <button id="imageButton" type="button" class="tool-button" title="添加图片" aria-label="添加图片">▧ <span>图片</span></button>
+                    <input id="imageInput" type="file" accept="image/png,image/jpeg" hidden />
+                    <button id="fileButton" type="button" class="tool-button" title="上传文本或代码文件" aria-label="上传文件">＋ <span>文件</span></button>
+                    <input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.yaml,.yml,.html,.css,.js,.ts,.py,.toml,.xml,.log" hidden />
+                    <button id="recordButton" type="button" class="tool-button" title="录音并转写为文字" aria-label="开始录音">♩ <span>录音</span></button>
+                    <span id="recordStatus" role="status"></span>
+                  </div>
+                  <div class="composer-submit">
+                    <button type="button" id="stopReply" class="quiet" title="停止本次任务" hidden>停止</button>
+                    <button id="sendButton" class="send-button" aria-label="发送消息" title="发送">↑</button></div>
+                </div>
+                <div class="composer-hint">Enter 发送　·　Shift + Enter 换行</div>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section id="tasks" hidden>
+          <div class="section-top"><div><h1>任务</h1><p>查看正在进行的工作，或把一件事交给后台处理。</p></div>
+          <button id="refreshTasks" class="quiet">刷新进度</button></div>
+          <form id="newTask"><label class="sr-only" for="taskText">任务描述</label><textarea maxlength="32768" required id="taskText" placeholder="描述希望完成的事情，以及怎样算完成…"></textarea><button>开始任务</button></form>
+          <div id="stepList" hidden></div>
+          <div id="taskList"></div>
+        </section>
+        <section id="desktop" hidden>
+          <h1>桌面助手</h1>
+          <p id="deskAdmin" role="status" hidden><strong>当前以管理员权限运行。</strong>请先核对目标窗口和草稿，再按热键授权。点击停止可结束协作。</p>
+          <p>指向前台控件并在本机选定。本次范围内自动执行。登录、支付、发送和删除等请自行操作，切勿输入敏感信息。</p>
+          <form id="deskStart">
+            <label>目标窗口<select id="deskTarget"><option value="mock">本机模拟窗口</option></select></label>
+            <label>任务<select id="deskAction"><option value="observe">查看编辑区</option><option value="click">点击所选控件</option><option value="fill">点击并填写空白编辑区</option><option value="scroll_up">向上滚动一格</option><option value="scroll_down">向下滚动一格</option></select></label>
+            <label id="scrollLine" hidden>滚动次数<select id="scrollCount"><option>1</option><option>2</option><option>3</option></select></label>
+            <label id="deskEntry" hidden>要填写的原文<input id="deskText" maxlength="60" autocomplete="off" /></label>
+            <label id="deskExternalLabel" hidden><input type="checkbox" id="deskExternal">仅本次允许填写已选应用中的空白标准编辑框。我已核对原文；不会按回车或提交。</label>
+            <label>接收截图的模型<select id="deskModel"></select></label>
+            <p id="deskNotice"></p>
+            <label id="deskConsentLabel" hidden><input type="checkbox" id="deskConsent">我同意将本次会话范围内的截图发给上方所选模型。服务商可能收费。</label>
+            <button>授权并开始会话</button>
+          </form>
+          <h2 id="deskStatus" aria-live="polite"></h2>
+          <p id="deskHint"></p>
+          <div id="deskPreview" class="row" hidden></div>
+
+        </section>
+        <section id="timeline" hidden>
+          <div class="section-top"><div><h1>历史经历</h1><p>从一段对话、一件小事，找回当时的原文。</p></div>
+            <button class="quiet" id="exportTimeline">导出经历</button></div>
+          <form id="pastFilter" class="selectors">
+            <label class="wide">关键词<input id="pastQuery" maxlength="256" placeholder="搜索原话、工具结果或文件名"></label>
+            <details class="advanced"><summary>更多筛选条件</summary><div class="selectors">
+            <label>类型<select id="pastKind"><option value="">所有经历</option></select></label>
+            <label>来自<select id="pastSource"><option value="">所有渠道</option><option value="web">Web</option><option value="qq">QQ</option><option value="onebot">OneBot</option><option value="telegram">Telegram</option><option value="engine">工具</option><option value="heartbeat">主动活动</option><option value="legacy">旧版本</option><option value="openclaw-qq">OpenClaw</option></select></label>
+            <label>起始日期<input id="pastFrom" type="date"></label>
+            <label>结束日期<input id="pastTo" type="date"></label>
+            <label>历史会话<input id="pastThread" list="oldThreads" placeholder="会话编号"><datalist id="oldThreads"></datalist></label>
+            <label>任务编号<input id="pastTask" placeholder="全部任务"></label>
+            </div></details>
+            <div class="actions"><button>搜索</button><button type="reset" class="quiet">重置</button><button type="button" id="semanticPast" class="quiet">语义排序</button></div>
+          </form>
+          <p id="historyHint" role="status"></p><div id="pastRows"></div>
+          <button id="morePast" class="quiet" hidden>更早的经历</button>
+        </section>
+        <section id="memory" hidden>
+          <div class="section-top"><div><h1>记忆</h1><p id="memoryHint" hidden>核心记忆随对话加载，长期记忆按需找回。</p></div>
+            <button id="exportMemory" class="quiet" hidden>导出记忆与版本</button></div>
+          <details id="selfShelf" hidden>
+            <summary>成长记录 · 目标、兴趣与想法</summary>
+            <div class="actions" id="selfControls"></div>
+            <p id="autoHint"></p>
+            <div id="selfNotes"></div>
+          </details>
+          <div id="layerTools" hidden class="selectors">
+            <label>范围<select id="layer"><option value="">全部有效记忆</option><option value="core">核心记忆</option><option value="long">长期记忆</option><option value="pending">待确认建议</option><option value="deleted">已删除</option></select></label>
+            <label>起始日期<input type="date" id="memFrom"></label>
+            <label>结束日期<input type="date" id="memTo"></label>
+          </div>
+          <form id="find">
+            <label>关键词<input id="query" /></label><button>查询</button>
+          </form>
+          <div id="records"></div><div id="memoryPages" class="actions" hidden><button id="prevMem" class="quiet">上一页</button><button id="nextMem" class="quiet">下一页</button></div>
+          <h2>保存记忆</h2>
+          <form id="note">
+            <select id="kind">
+              <option value="episodic">情景</option>
+              <option value="semantic">语义</option>
+              <option value="core">核心</option>
+              <option value="external">外部资料</option></select
+            ><textarea required id="body" aria-label="记忆内容"></textarea
+            ><button>保存记忆</button>
+          </form>
+        </section>
+        <section id="attachments" hidden>
+          <h1>资料与媒体</h1>
+          <form id="docUp">
+            <label
+              >导入资料（TXT、Markdown、CSV、JSON）<input
+                type="file"
+                id="docFile"
+                required /></label
+            ><button>存为外部资料</button>
+          </form>
+          <form id="vis">
+            <label
+              >图片（PNG 或 JPEG）<input
+                type="file"
+                accept="image/png,image/jpeg"
+                required
+                id="pic" /></label
+            ><label
+              >图片问题<input id="picPrompt" value="描述图片" required /></label
+            ><button>查看图片</button>
+          </form>
+          <form id="asr">
+            <label
+              >PCM16 WAV 音频<input
+                id="audioFile"
+                type="file"
+                accept=".wav"
+                required /></label
+            ><button>转写</button>
+          </form>
+          <form id="tts">
+            <label
+              >合成文本<input id="speech" maxlength="1000" required /></label
+            ><button>下载语音</button>
+          </form>
+          <form id="semantic">
+            <label>按含义查找记忆<input id="semQuery" required /></label
+            ><button>检索</button>
+          </form>
+          <pre id="mediaResult"></pre>
+        </section>
+        <section id="personality" hidden>
+           <p id="personaHint" hidden>IDENTITY 记录身份，SOUL 描述性格，AGENTS 说明工作原则，USER 保存用户偏好。MEMORY 保留旧版核心笔记。</p>
+           <button id="exportIdentity" class="quiet" hidden>导出人格版本</button>
+          <h1>人格文件</h1>
+          <form id="person">
+            <select id="filename" aria-label="人格文件"></select
+            ><textarea id="markdown" aria-label="Markdown 内容"></textarea
+            ><button>保存并生效</button>
+          </form>
+          <div class="actions">
+            <button id="personaHistory" type="button">查看变更记录</button>
+            <button id="export">导出 ZIP</button
+            ><label
+              >导入 ZIP<input id="import" type="file" accept=".zip"
+            /></label>
+          </div>
+          <pre id="personaVersions"></pre>
+        </section>
+        <section id="reminders" hidden>
+          <div class="section-top"><div><h1>主动与提醒</h1><p>决定什么时候联系你，什么时候保持安静。</p></div>
+            <button type="button" class="quiet" id="openInbox">收件箱</button></div>
+          <form id="contactForm" class="panel" hidden>
+            <div class="panel-title">
+              <div><h2>主动联系</h2><p>结合最近的聊天判断是否值得跟进。没有合适的话题就保持安静。</p></div>
+              <label class="toggle" id="allowContact">启用主动联系<input type="checkbox" id="contactEnabled" role="switch"></label>
+            </div>
+            <div id="contactOptions" hidden>
+              <div class="form-grid">
+                <label>在哪里接收<select id="contactDelivery"><option value="web">仅 Web 收件箱</option><option value="qq">QQ 私聊和 Web 收件箱</option></select></label>
+                <label>多久检查一次<div class="unit"><input type="number" id="interval_minutes" min="15" max="1440" required>分钟</div></label>
+                <label>聊完至少等多久<div class="unit"><input type="number" id="idle_minutes" min="15" max="2880" required>分钟</div></label>
+                <label>两条消息至少间隔<div class="unit"><input type="number" id="cooldown_minutes" min="60" max="10080" required>分钟</div></label>
+                <label>每天最多发送<div class="unit"><input type="number" id="daily_limit" min="1" max="6" required>条</div></label>
+                <div><span class="form-label">不打扰我的时段</span><div class="hours"><select id="quiet_start" aria-label="静默开始时间"></select>至<select id="quiet_end" aria-label="静默结束时间"></select></div></div>
+              </div>
+              <label class="preference">适合聊些什么（可选）<textarea id="contactPreferences" rows="2" maxlength="200" placeholder="比如，可以问问我周末的骑行计划。工作时间不要闲聊。"></textarea></label>
+              <p class="help" id="deliveryHint"></p>
+              <p class="help" id="checkAllowance"></p>
+            </div>
+            <div id="contactActivity" class="activity" aria-live="polite"></div>
+            <div class="panel-title"><div><h2>任务进度</h2><p>汇报根据实际执行记录生成，不消耗模型额度。</p></div></div>
+            <div class="form-grid">
+              <label>长任务汇报间隔<select id="progress_seconds"><option value="0">关闭定时汇报</option><option value="10">每 10 秒</option><option value="15">每 15 秒</option><option value="30">每 30 秒</option><option value="60">每分钟</option><option value="120">每 2 分钟</option><option value="300">每 5 分钟</option></select></label>
+              <label class="checkbox" id="qqProgressLine"><input type="checkbox" id="qqProgress">QQ 文字任务也发进度</label>
+            </div>
+            <p id="progressHint" class="help"></p>
+            <div class="save-bar"><button>保存偏好</button><output id="contactSaved" role="status"></output></div>
+          </form>
+          <div class="panel" id="inboxArea"><div class="panel-title"><h2>收件箱</h2><button type="button" id="refreshInbox" class="quiet">刷新</button></div><div id="inbox"></div></div>
+          <div class="panel"><h2>指定时间提醒</h2>
+          <form id="job">
+            <label
+              >本地时间<input type="datetime-local" required id="due" /></label
+            ><label>提醒内容<input required id="jobbody" /></label
+            ><button>添加提醒</button>
+          </form>
+          <div id="jobs"></div>
+          </div>
+          <div class="panel"><h2>每日固定问候</h2><p>每天按时发送你写好的内容，和上方的主动联系分别设置。</p>
+          <form id="greet">
+            <label
+              >启用<select id="genabled">
+                <option value="0">关闭</option>
+                <option value="1">开启</option>
+              </select></label
+            ><label
+              >UTC 小时<input
+                id="ghour"
+                type="number"
+                min="0"
+                max="23"
+                required /></label
+            ><label>问候内容<input id="gbody" required /></label
+            ><button>保存问候</button>
+          </form>
+          </div>
+        </section>
+        <section id="system" hidden>
+          <h1>运行概览</h1>
+          <div id="metrics"></div>
+          <h2>用量与预占</h2>
+          <div id="usage"></div><button id="unfreeze" hidden>复核并解除计费冻结</button>
+          <h2>审计日志</h2>
+          <pre id="log"></pre>
+          <button id="refresh">刷新</button>
+        </section>
+<section id="models" hidden>
+  <small>模型管理</small>
+  <h1>连接模型</h1>
+  <p>先保存一个模型，再到「配置」选择主用和备用顺序。获取目录只读取模型列表，不发送聊天或测试生成。</p>
+  <div id="modelCards"></div>
+  <form id="modelForm" autocomplete="off">
+    <h2 id="modelHeading">添加模型</h2>
+    <div class="fields">
+      <label>供应商<select id="vendor"></select></label>
+      <label>配置名（小写字母开头）<input id="pName" pattern="[a-z][a-z0-9_]{0,31}" required maxlength="32"></label>
+      <label id="spaceLine" hidden>业务空间 ID<input id="space" maxlength="60"></label>
+      <label id="baseLine" hidden>API 基址<input id="base" type="url" placeholder="https://example.com/v1" maxlength="240"></label>
+    </div>
+    <label id="loopLine" hidden><input id="loop" type="checkbox">我授权连接此电脑上指定的兼容服务（仅 http://127.0.0.1:端口）</label>
+    <output id="receiver"></output>
+    <label>API Key<input id="pKey" type="password" autocomplete="new-password" maxlength="512" spellcheck="false"></label>
+    <div class="actions"><button type="button" id="fetchModels">获取模型列表</button><output id="modelNote" role="status"></output></div>
+    <label id="listLine" hidden>实时目录<select id="liveModels"></select></label>
+    <label>模型 ID（可手填）<input id="modelId" required maxlength="128" placeholder="从目录选择，或按供应商文档填写"></label>
+    <fieldset id="skills"><legend>选择已确认的模型能力</legend></fieldset>
+    <div class="fields">
+      <label>输入上限<input id="input_limit" type="number" required min="64" max="1048576" value="131072"></label>
+      <label>输出上限<input id="output_limit" type="number" required min="1" max="65536" value="16384"></label>
+    </div>
+    <small>按每百万 Token 的美元价填写。包次或媒体服务请填单次附加上限。系统按上限预占预算，目录不会自动修改价格。</small>
+    <div class="fields">
+      <label>输入单价（美元）<input type="number" step="0.001" required min="0" max="10000" id="inPrice" value="0"></label>
+      <label>输出单价（美元）<input type="number" step="0.001" required min="0" max="10000" id="outPrice" value="0"></label>
+      <label>单次附加上限（美元）<input type="number" step="0.000001" min="0" max="1000" required id="capPrice" value="0"></label>
+    </div>
+    <label class="inline"><input type="checkbox" id="free">已确认是免费或本地免费服务</label>
+    <output id="priceNote"></output>
+    <div class="actions"><button>保存模型</button><button type="button" id="newProfile" class="quiet">新建配置</button></div>
+  </form>
+</section>
+        <section id="config" hidden>
+          <div class="section-top"><div><h1>模型与执行设置</h1><p>调整输出长度、工具权限和每项任务的用量。</p></div></div>
+          <div class="panel" id="outputPanel" hidden>
+            <h2>服务器模型的输出长度</h2>
+            <p>单次回复或工具请求的最大 Token 数。建议从 16,384 开始，长文可按模型能力调高。请勿超过提供商支持的上限。</p>
+            <div id="outputCards"></div>
+          </div>
+          <p>
+            费用以美元计，静默时段使用下方时区。任务按路由顺序尝试模型。
+          </p>
+          <div id="profiles"></div>
+          <form id="settings">
+            <label
+              >日预算<input type="number" min="0" step="0.000001" id="day" required /></label
+            ><label
+              >月预算<input type="number" min="0" step="0.000001" id="month" required /></label
+            ><fieldset id="routes"><legend>任务路由（按尝试顺序，用逗号分隔）</legend></fieldset><fieldset id="limits"><legend>每项任务的执行上限</legend></fieldset><label>调度时区<input id="timezone" required /></label>
+            <fieldset id="toolbox"><legend>工具授权</legend></fieldset>
+            <label>QQ Bot ID<input id="bot" /></label
+            ><label
+              >备份间隔（小时，0 关闭）<input
+                type="number"
+                id="backupHours" /></label
+            ><label
+              >静默开始 / 结束（小时）<input type="number" id="qs" /><input
+                type="number"
+                id="qe" /></label
+            ><button>保存配置</button>
+          </form>
+        </section>
+        <section id="maintenance" hidden>
+          <h1>渠道与备份</h1>
+          <button id="issue">新建聊天身份</button><output id="issued"></output>
+          <form id="bind">
+            <label
+              >渠道<select id="platform">
+                <option value="qq">QQ</option>
+                <option value="telegram">Telegram</option>
+              </select></label
+            ><label>渠道用户号<input required id="qquser" /></label
+            ><label
+              >聊天身份<input required id="owner" value="personal" /></label
+            ><button>绑定私聊</button>
+          </form>
+          <div id="bindings"></div>
+          <h2>数据备份</h2>
+          <button id="backup">立即备份</button>
+          <div id="backups"></div>
+        </section>
+      </div>
+      <p role="status" id="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_consumer_closes_stream (tests.test_auth.AuthorizationCase.test_consumer_closes_stream) ... ok
+test_rotation_and_tool_offer (tests.test_auth.AuthorizationCase.test_rotation_and_tool_offer) ... ok
+test_derived_provenance_and_recall (tests.test_consolidation.ConsolidationCase.test_derived_provenance_and_recall) ... ok
+test_backup_restore_and_scheduler (tests.test_core.AppCase.test_backup_restore_and_scheduler) ... ok
+test_budget_atomic_periods (tests.test_core.AppCase.test_budget_atomic_periods) ... ok
+test_entry_and_roles (tests.test_core.AppCase.test_entry_and_roles) ... ok
+test_exact_confirm (tests.test_core.AppCase.test_exact_confirm) ... ok
+test_memory_version_isolation (tests.test_core.AppCase.test_memory_version_isolation) ... ok
+test_personality_zip (tests.test_core.AppCase.test_personality_zip) ... ok
+test_qq_private_fixture (tests.test_core.AppCase.test_qq_private_fixture) ... ok
+test_confirmed_file_and_reminder (tests.test_extensions.ExtensionCase.test_confirmed_file_and_reminder) ... ok
+test_markdown_hotload (tests.test_extensions.ExtensionCase.test_markdown_hotload) ... ok
+test_quiet_and_restart (tests.test_extensions.ExtensionCase.test_quiet_and_restart) ... ok
+test_telegram_fixture (tests.test_extensions.ExtensionCase.test_telegram_fixture) ... ok
+test_tool_source_and_edit (tests.test_extensions.ExtensionCase.test_tool_source_and_edit) ... ok
+test_web_and_weather_fixtures (tests.test_extensions.ExtensionCase.test_web_and_weather_fixtures) ... ok
+test_fetch_policy (tests.test_limits.LimitsCase.test_fetch_policy) ... ok
+test_opt_in_greeting (tests.test_limits.LimitsCase.test_opt_in_greeting) ... ok
+test_overrun_and_uncertain (tests.test_limits.LimitsCase.test_overrun_and_uncertain) ... ok
+test_document_semantic (tests.test_media.MediaCase.test_document_semantic) ... ok
+test_media (tests.test_media.MediaCase.test_media) ... ok
+test_resource_and_policy (tests.test_media.MediaCase.test_resource_and_policy) ... ok
+test_preforward_failover_and_accounting (tests.test_wire.WireCase.test_preforward_failover_and_accounting) ... ok
+test_stream_no_replay (tests.test_wire.WireCase.test_stream_no_replay) ... ok
+test_wire_media_and_budget (tests.test_wire.WireCase.test_wire_media_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.950s
+
+OK
